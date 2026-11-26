@@ -399,7 +399,7 @@ function screen(id){
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>screen(b.dataset.screen)));
 $("form").addEventListener("submit",e=>{
- e.preventDefault();let p=Number($("peso").value);
+ e.preventDefault();let p=Number(String($("peso").value).trim().replace(",","."));
  if(!p||p<0)return toast("Ingresá un peso válido.");
  if(!$("sucursal").value)return toast("Escaneá primero el QR de la sucursal.");
  let n=now(),d=data();
